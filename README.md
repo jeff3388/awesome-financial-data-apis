@@ -272,6 +272,25 @@ puts = opt.puts
 - **Free**: 100 requests/day for developers
 - **Data**: Financial news headlines and articles
 
+**[FinHot](https://finhot.wangdada8208.xyz/en/agent)**
+- **Free**: Anonymous read-only access with no sign-up or API key; non-commercial use is allowed, while commercial redistribution and model training require written permission
+- **Data**: Bilingual China and global financial market intelligence: clustered trending stories, curated updates, daily/weekly/monthly briefs, and original source links; not a quote or fundamentals feed
+- **Python**: Standard library only (`urllib`); REST JSON, RSS, and a remote MCP server are documented publicly
+- **Note**: Verified 2026-12 with Python 3.15; send a descriptive `User-Agent` because default library user agents may be blocked
+
+```python
+import json
+import urllib.request
+
+url = "https://finhot.wangdada8208.xyz/api/v1/hot-topics?lang=en"
+request = urllib.request.Request(url, headers={"User-Agent": "finhot-example/1.0"})
+with urllib.request.urlopen(request, timeout=20) as response:
+    data = json.load(response)
+
+for topic in data["items"][:3]:
+    print(topic["rank"], topic["title"], topic["links"]["story"])
+```
+
 **[Reddit API (via PRAW)](https://www.reddit.com/dev/api/)**
 - **Free**: Access to Reddit posts and comments (r/wallstreetbets, r/investing sentiment)
 - **Python**: `pip install praw`
