@@ -289,9 +289,9 @@ interest = pytrends.interest_over_time()
 
 **[Agents Unite](https://rahiakil.github.io/agents-unite/api/v1)**
 - **Free**: No key. Static JSON on GitHub Pages. No stated rate limit beyond ordinary GitHub Pages capacity.
-- **Data**: Daily US equity sentiment scores, dated headlines, prices, point-in-time SEC fundamentals, insider and filing counts. Every row has a git commit and a verify URL.
+- **Data**: Daily US equity sentiment scores, dated headlines, prices, point-in-time SEC fundamentals, insider and filing counts. Stored as per-ticker yearly JSONL (`data/TICKER/YEAR.jsonl`). Every row has a git commit and a verify URL.
 - **Python**: `pip install agents-unite`
-- **Note**: Verified 2026-12 against `/meta.json` (558,995 reports, 1,512 tickers, 1,115 sessions from 2022-07-05 to 2026-12-04). This is a research ledger, not a real-time quote feed. I am the author.
+- **Note**: Verified 2026-12-07 against `/meta.json` (599,260 reports, 1,512 tickers, 1,197 sessions from 2022-03-07 to 2026-12-04). Also publishes a daily sector sentiment chart and a public accuracy scorecard (about 51% 1-day directional, near an always-bullish baseline). This is a research ledger, not a real-time quote feed. I am the author.
 
 ```python
 import json, urllib.request
