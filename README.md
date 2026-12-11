@@ -325,6 +325,24 @@ macro = obb.economy.fred_series(symbol="GS10", provider="fred")
 - **Free**: Database of 300,000+ financial instruments with metadata
 - **Use case**: Discovering tickers by sector, country, market cap
 
+**[Firecrawl Alexandria](https://alexandria.firecrawl.dev/categories/finance)**
+- **Free**: Free Firecrawl plan with monthly credits; each provider call costs credits shown before it runs (SEC EDGAR company lookup: 5 credits)
+- **Concept**: One Firecrawl API key for finance data providers such as SEC EDGAR, Benzinga, Fiscal.ai, EODHD, Finnhub, Twelve Data and Marketstack, plus live web search and scraping
+- **Python**: `pip install firecrawl-py`
+- **Note**: Built for AI agents; also available through the Firecrawl MCP server and CLI. Disclosure: added by the Firecrawl team
+
+```python
+from firecrawl import Firecrawl
+firecrawl = Firecrawl(api_key="fc-YOUR_KEY")
+# Run a Firecrawl Alexandria data provider: SEC EDGAR filer profile by ticker
+result = firecrawl.scrape(alexandria={
+    "provider": "sec-gov",
+    "capability": "filings/company",
+    "options": {"ticker": "AAPL"},
+})
+print(result.alexandria[0].data)
+```
+
 ---
 
 ## Data Validation & Quality Tools
