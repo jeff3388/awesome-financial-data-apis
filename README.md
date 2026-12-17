@@ -152,6 +152,13 @@ xbrl = requests.get(xbrl_url, headers={"User-Agent": "your@email.com"}).json()
 
 ---
 
+**[Chief Index Open CEO & Governance Panel](https://chiefindex.com/research)**
+- **Free**: Completely free CC BY 4.0 CSV/JSON downloads and public web dossiers with no login required (optional paid institutional/API tiers)
+- **Data**: 37,784 primary-SEC-sourced public-company CEO tenures across 45,722 active and historical issuers (2003 to 2026), Form 8-K Item 5.02 leadership transitions, Form 4 insider buys, and Say-vs-Do audits
+- **Mirrors**: [GitHub starter scripts (Python/DuckDB/R)](https://github.com/amosWeiskopf/chiefindex-open-panel), [Zenodo DOI 10.5281/zenodo.24875417](https://doi.org/10.5281/zenodo.24875417), [Hugging Face](https://huggingface.co/datasets/amoswskpf/chiefindex-open-ceo-panel)
+
+---
+
 **[Simfin](https://simfin.com/)**
 - **Free**: Income statement, balance sheet, cash flow for US equities (bulk download)
 - **Python**: `pip install simfin`
