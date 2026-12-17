@@ -287,6 +287,11 @@ pytrends.build_payload(['NVDA', 'AMD'], timeframe='today 12-m')
 interest = pytrends.interest_over_time()
 ```
 
+**[FranchisorMap FDD & SBA API + Remote MCP](https://franchisormap.com/mcp)**
+- **Free**: Public read-only JSON, Markdown, DuckDB SQL sandbox, CSV downloads (CC BY 4.0), and no-auth Remote MCP server
+- **Data**: 1,989 US franchise FDDs (fees, royalties, Item 20 growth, Item 8 vendor rebates), 35,217 SBA 7(a)/504 loans across 1,751 banks, and 15 PE rollup platforms
+- **Archive**: [Zenodo DOI 10.5281/zenodo.25311210](https://doi.org/10.5281/zenodo.25311210) and [GitHub CSV mirror](https://github.com/amosWeiskopf/us-franchise-fdd-sba-dataset)
+
 ---
 
 ## Python Client Libraries
