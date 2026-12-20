@@ -287,6 +287,20 @@ pytrends.build_payload(['NVDA', 'AMD'], timeframe='today 12-m')
 interest = pytrends.interest_over_time()
 ```
 
+**[FundedThisWeek](https://fundedthisweek.com/)**
+- **Free**: Zero-auth weekly top-20 JSON preview (`newly-funded-this-week.json`), daily time-series (`daily-metrics.json`), OpenAPI 3.1 spec, and 10-row CSV under CC BY 4.0; full 26-column weekly CSV unlocked free by email (optional paid packs/alerts)
+- **Data**: Daily U.S. SEC EDGAR Form D & Form D/A operating startup capital raises (~86% pooled fund/SPV noise stripped), verified domains, capital deltas, and public ATS open-role counts
+- **Python**: Standard library only (`urllib.request`, `json`) — verified 2026-12 on Python 3.14
+
+```python
+import json, urllib.request
+
+url = "https://fundedthisweek.com/data/newly-funded-this-week.json"
+data = json.loads(urllib.request.urlopen(url, timeout=15).read().decode("utf-8"))
+top = data["topOperatingRaises"][0]
+print(top["companyName"], top["primaryAmountFormatted"], top["sector"], top["websiteDomain"])
+```
+
 ---
 
 ## Python Client Libraries
