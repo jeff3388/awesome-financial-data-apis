@@ -287,6 +287,11 @@ pytrends.build_payload(['NVDA', 'AMD'], timeframe='today 12-m')
 interest = pytrends.interest_over_time()
 ```
 
+**[Unhidea Research & Market Intelligence MCP](https://unhidea.com/en/mcp)**
+- **Free**: Public web desks for market flash, macro & earnings calendars, U.S. Congress trades, SPX options stress, and Fed Hawk-Dove index; Remote Streamable HTTP MCP v2.0 (`https://mcp.unhidea.com/mcp`, OAuth 2.0 `research:read` or Bearer key) requires an active Unhidea membership for tool calls
+- **Data**: Institutional research commentary, Street Daily & Weekly multi-bank briefings, Congress trade disclosures, options stress, and live market feeds across 11 languages
+- **GitHub**: [lijiumixin/unhidea-research-mcp](https://github.com/lijiumixin/unhidea-research-mcp) (MIT companion entity dataset: [wall-street-research-entities](https://github.com/lijiumixin/wall-street-research-entities))
+
 ---
 
 ## Python Client Libraries
