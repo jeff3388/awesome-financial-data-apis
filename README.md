@@ -291,7 +291,7 @@ interest = pytrends.interest_over_time()
 - **Free**: No key. Static JSON on GitHub Pages. No stated rate limit beyond ordinary GitHub Pages capacity.
 - **Data**: Daily US equity sentiment scores, dated headlines, prices, point-in-time SEC fundamentals, insider and filing counts. Stored as per-ticker yearly JSONL (`data/TICKER/YEAR.jsonl`). Every row has a git commit and a verify URL.
 - **Python**: `pip install agents-unite`
-- **Note**: Verified 2026-12-14 against `/meta.json` (627,954 reports, 1,513 tickers, 1,245 sessions from 2022-01-03 to 2026-12-11). Also publishes a daily sector sentiment chart and a public accuracy scorecard (about 50% 1-day directional, near an always-bullish baseline). This is a research ledger, not a real-time quote feed. I am the author.
+- **Note**: Verified 2026-12-21 against `/meta.json` (636,515 reports, 1,514 tickers, 1,252 sessions from 2021-12-30 to 2026-12-18). Also publishes a daily sector sentiment chart and a public accuracy scorecard (about 50% 1-day directional, near an always-bullish baseline). This is a research ledger, not a real-time quote feed. I am the author.
 
 ```python
 import json, urllib.request
