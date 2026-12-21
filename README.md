@@ -116,6 +116,11 @@ data = pdr.get_data_stooq('AAPL', start='2020-01-01', end='2024-01-01')
 
 ---
 
+**[AI K-Stock Data](https://aikstockdata.com/)**
+- **Free**: Fully free, no API key
+- **Data**: Korean equities (KOSPI/KOSDAQ/KONEX) confirmed closes, DART disclosures, earnings via remote MCP
+- **Note**: Hosted MCP endpoint https://mcp.aikstockdata.com/mcp, 12 tools for AI agents.
+
 ### Paid (Institutional/Professional)
 
 **[Bloomberg Data License / B-PIPE](https://www.bloomberg.com/professional/product/data-license/)**
