@@ -272,6 +272,10 @@ puts = opt.puts
 - **Free**: 100 requests/day for developers
 - **Data**: Financial news headlines and articles
 
+**[Mooncatcher Wire](https://www.mooncatcherwire.com/agents/)**
+- **Free**: Keyless MCP server (`https://www.mooncatcherwire.com/mcp`) and RSS feeds
+- **Data**: Live crypto news ranked by market impact, topic pages, daily AI digest, and trading Signals
+
 **[Reddit API (via PRAW)](https://www.reddit.com/dev/api/)**
 - **Free**: Access to Reddit posts and comments (r/wallstreetbets, r/investing sentiment)
 - **Python**: `pip install praw`
