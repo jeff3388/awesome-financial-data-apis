@@ -264,6 +264,30 @@ calls = opt.calls
 puts = opt.puts
 ```
 
+**[GEX Levels API](https://gex-levels.com/api/docs)**
+- **Free**: Synthetic sandbox only, no key. Market data is paid only, with no free trial.
+- **Data**: Options-derived reference levels projected onto NQ and ES. These are not futures quotes.
+- **Python**: `pip install requests`
+- **Note**: Private use. A gamma flip can be null. Tested the sandbox only in 2026-12 with Python 3.11.9 and requests 2.32.5.
+
+```python
+"""Public synthetic sandbox only. No account needed. Requires requests."""
+import requests
+
+url = "https://api.gex-levels.com/developer-api/sandbox/v1/levels"
+r = requests.get(url, params={"symbols": "NQ,ES"}, timeout=15, allow_redirects=False)
+r.raise_for_status()
+if r.status_code != 200 or r.headers.get("X-GEX-Sandbox") != "synthetic":
+    raise RuntimeError("Expected the public synthetic fixture")
+data = r.json()
+
+for symbol in ("NQ", "ES"):
+    row = data[symbol]
+    flip = row["gammaFlip"]
+    print(symbol, row["sourceSymbol"], row["sourceTime"],
+          "unavailable" if flip is None else flip)
+```
+
 ---
 
 ## Alternative Data
