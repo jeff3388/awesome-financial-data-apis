@@ -264,6 +264,29 @@ calls = opt.calls
 puts = opt.puts
 ```
 
+**[Bitpont GMX Markets](https://www.bitpont.com/developers/free-access/)**
+- **Free**: No key. 30 request units per minute per IP, subject to shared limits.
+- **Data**: GMX perpetual markets on Arbitrum, with separate long and short open interest.
+- **Python**: Standard library only, verified with Python 3.12.16 in 2026-12.
+- **Note**: Snapshots can be cached for up to 15 seconds. Use `observedAt` for the observation time. The example preserves the raw interest values as strings.
+
+```python
+import json
+from urllib.request import Request, urlopen
+
+request = Request(
+    "https://www.bitpont.com/api/v1/read/gmx.markets",
+    headers={"Accept": "application/json", "User-Agent": "Bitpont-GMX-Example/1.0 (Python)"},
+)
+with urlopen(request, timeout=15) as response:
+    snapshot = json.load(response)
+if snapshot["state"] != "available":
+    raise RuntimeError(snapshot["state"])
+for market in snapshot["data"]["markets"]:
+    if market["available"]:
+        print(snapshot["observedAt"], market["symbol"], market["longInterest"], market["shortInterest"])
+```
+
 ---
 
 ## Alternative Data
