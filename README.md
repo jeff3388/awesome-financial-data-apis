@@ -287,6 +287,24 @@ pytrends.build_payload(['NVDA', 'AMD'], timeframe='today 12-m')
 interest = pytrends.interest_over_time()
 ```
 
+**[GribStream](https://gribstream.com/docs)**
+- **Free**: Public model catalog without a key. Forecast queries require an API token and include 1,200 credits per day on the [free plan](https://gribstream.com/#pricing).
+- **Data**: Current and archived weather forecasts from NOAA, ECMWF and other agencies.
+- **Python**: `pip install gribstream`
+- **Use case**: Compare temperature forecasts across model runs for the same gas demand region and delivery hour.
+- **Note**: `asOf` filters by model initialization time. Account for publication delays separately in backtests.
+- **Verified**: 2026-12 with Python 3.14.7 and `gribstream` 0.2.1 (catalog example).
+
+```python
+from gribstream import GribStreamClient
+
+# Check how far back each forecast archive goes before choosing a backtest window.
+with GribStreamClient() as client:
+    for code in ("hrrr", "gfs", "ifsoper"):
+        model = client.get_dataset(code)
+        print(code, model["archive_start"])
+```
+
 ---
 
 ## Python Client Libraries
